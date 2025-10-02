@@ -17,6 +17,9 @@
  */
 namespace Respinar\Marquee\Model;
 
+use Contao\Model;
+use Contao\Model\Collection;
+use Contao\System;
 
 /**
  * Reads and writes Members Act
@@ -25,7 +28,7 @@ namespace Respinar\Marquee\Model;
  * @author    Hamid Abbaszadeh <https://respinar.com>
  * @copyright Hamid Abbaszadeh 2013-2014
  */
-class MarqueeTextModel extends \Model
+class MarqueeTextModel extends Model
 {
 
 	/**
@@ -55,7 +58,7 @@ class MarqueeTextModel extends \Model
 		$arrColumns = array("$t.pid=?");
 
 
-		if (!BE_USER_LOGGED_IN)
+		if (!System::getContainer()->get('contao.security.token_checker')->isPreviewMode())
 		{
 			$time = time();
 			$arrColumns[] = "($t.start='' OR $t.start<$time) AND ($t.stop='' OR $t.stop>$time) AND $t.published=1";
@@ -72,7 +75,7 @@ class MarqueeTextModel extends \Model
 	 * @param integer $intLimit   An optional limit
 	 * @param array   $arrOptions An optional options array
 	 *
-	 * @return \Model\Collection|null A collection of models or null if there are no news
+	 * @return Collection|null A collection of models or null if there are no news
 	 */
 	public static function findPublishedByPid($intId,array $arrOptions=array())
 	{

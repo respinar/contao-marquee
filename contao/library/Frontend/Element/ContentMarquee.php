@@ -14,9 +14,12 @@
  */
 namespace Respinar\Marquee\Frontend\Element;
 
+use Contao\BackendTemplate;
+use Contao\ContentElement;
+use Contao\System;
 use Respinar\Marquee\Model\MarqueeModel;
 use Respinar\Marquee\Model\MarqueeTextModel;
-
+use Symfony\Component\HttpFoundation\Request;
 
 /**
  * Class ModuleMarquee
@@ -25,7 +28,7 @@ use Respinar\Marquee\Model\MarqueeTextModel;
  * @author     Hamid Abbaszadeh info@respinar.com
  * @package    Devtools
  */
-class ContentMarquee extends \ContentElement
+class ContentMarquee extends ContentElement
 {
 
 	/**
@@ -41,11 +44,11 @@ class ContentMarquee extends \ContentElement
 	 */
 	public function generate()
 	{
-		if (TL_MODE == 'BE')
+		if (System::getContainer()->get('contao.routing.scope_matcher')->isBackendRequest(System::getContainer()->get('request_stack')->getCurrentRequest() ?? Request::create('')))
 		{
-			$objTemplate = new \BackendTemplate('be_wildcard');
+			$objTemplate = new BackendTemplate('be_wildcard');
 
-			$objTemplate->wildcard = '### ' . utf8_strtoupper($GLOBALS['TL_LANG']['FMD']['marquee'][0]) . ' ###';
+			$objTemplate->wildcard = '### ' . mb_strtoupper($GLOBALS['TL_LANG']['FMD']['marquee'][0]) . ' ###';
 
 			$objMarquee = MarqueeModel::findBy('id',$this->marquee);
 
@@ -62,9 +65,9 @@ class ContentMarquee extends \ContentElement
 		{
 			return '';
 		}
-        
-       $GLOBALS['TL_JAVASCRIPT'][] = 'system/modules/marquee/assets/jquery.marquee.js|static';
-       $GLOBALS['TL_CSS'][]        = 'system/modules/marquee/assets/marquee.min.css|static';
+
+       $GLOBALS['TL_JAVASCRIPT'][] = 'bundles/contaomarquee/jquery.marquee.js|static';
+       $GLOBALS['TL_CSS'][]        = 'bundles/contaomarquee/marquee.min.css|static';
 
 		return parent::generate();
 	}

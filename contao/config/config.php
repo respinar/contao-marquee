@@ -11,12 +11,14 @@
  /**
  * Back end modules
  */
-array_insert($GLOBALS['BE_MOD']['content'], 1, array
+
+use Contao\ArrayUtil;
+
+ArrayUtil::arrayInsert($GLOBALS['BE_MOD']['content'], 1, array
 (
 	'marquee' => array
 	(
 		'tables' => array('tl_marquee', 'tl_marquee_text'),
-		'icon'   => 'system/modules/marquee/assets/icon.png'
 	)
 ));
 
